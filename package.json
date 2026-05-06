@@ -1,0 +1,19 @@
+{
+  "name": "bot",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "albion": "^0.3.1",
+    "albion-sdk": "^1.2.0",
+    "canvas": "^3.2.3",
+    "discord.js": "^14.26.4"
+  }
+}
