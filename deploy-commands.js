@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const { REST, Routes } = require('discord.js');
 const fs = require('fs');
 
@@ -10,30 +12,30 @@ for (const file of commandFiles) {
   try {
     const command = require(`./commands/${file}`);
     commands.push(command.data.toJSON());
-    console.log(`✅ [OK] ${command.data.name.padEnd(15)} → ${command.data.description}`);
+    console.log(`✅ [OK] ${command.data.name}`);
   } catch (err) {
     console.log(`❌ [ERR] ${file} → ${err.message}`);
   }
 }
 
-console.log(`\n📦 TOTAL: ${commands.length} comandos cargados\n`);
+console.log(`\n📦 TOTAL: ${commands.length}\n`);
 
-const TOKEN = 'MTUwMDgxODE0NjY4NzQ1NTM0NA.GCe2IT.R2KvPy5Y6H_sBmLPE8pi_xlfVzgUUdWQGjyeNk';
-const CLIENT_ID = '1500818146687455344';
-const GUILD_ID = '1357724064961003772';
-
-const rest = new REST({ version: '10' }).setToken(TOKEN);
+const rest = new REST({ version: '10' }).setToken(process.env.DISCORD_TOKEN);
 
 (async () => {
   try {
-    console.log('🔄 REGISTRANDO EN SERVICIO...');
+    console.log('🔄 REGISTRANDO COMANDOS...');
+
     await rest.put(
-      Routes.applicationGuildCommands(CLIENT_ID, GUILD_ID),
+      Routes.applicationGuildCommands(
+        process.env.CLIENT_ID,
+        process.env.GUILD_ID
+      ),
       { body: commands }
     );
-    console.log(`\n🎉 ¡${commands.length} COMANDOS REGISTRADOS!`);
-    console.log('📋 LISTA: ' + commands.map(c => `/${c.name}`).join(', '));
+
+    console.log(`🎉 ${commands.length} comandos registrados`);
   } catch (error) {
-    console.error('❌ ERROR FATAL:', error);
+    console.error(error);
   }
 })();

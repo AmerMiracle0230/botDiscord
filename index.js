@@ -1,3 +1,5 @@
+require('dotenv').config();
+
 const { Client, GatewayIntentBits } = require('discord.js');
 const fs = require('fs');
 const path = require('path');
@@ -8,6 +10,7 @@ const client = new Client({
 
 client.commands = new Map();
 
+// Cargar comandos
 const commandsPath = path.join(__dirname, 'commands');
 const commandFiles = fs.readdirSync(commandsPath).filter(file => file.endsWith('.js'));
 
@@ -23,7 +26,7 @@ for (const file of commandFiles) {
   }
 }
 
-client.once('clientReady', () => {
+client.once('ready', () => {
   console.log(`✅ ${client.user.tag} está lista!`);
   console.log(`📡 Comandos: ${client.commands.size}`);
 });
@@ -42,4 +45,5 @@ client.on('interactionCreate', async interaction => {
   }
 });
 
-client.login('MTUwMDgxODE0NjY4NzQ1NTM0NA.GCe2IT.R2KvPy5Y6H_sBmLPE8pi_xlfVzgUUdWQGjyeNk');
+// LOGIN CON .ENV
+client.login(process.env.DISCORD_TOKEN);
